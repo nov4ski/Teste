@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Organizador</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    <link rel="stylesheet" href="organizador.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔗 Meu Organizador</h1>
+            <p class="subtitle">Organize seus links e anotações favoritas</p>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('Todos')">✨ Todos</button>
+            <button class="tab-btn" onclick="filterCategory('Compras dos Parcinhas')">🚬 Compras dos Parcinhas</button>
+            <button class="tab-btn" onclick="filterCategory('Compras')">🛒 Compras</button>
+            <button class="tab-btn" onclick="filterCategory('Animes')">📺 Animes</button>
+            <button class="tab-btn" onclick="filterCategory('Jogos')">🎮 Jogos</button>
+        </div>
+
+        <div class="main-layout">
+            <div class="card">
+                <h2>➕ Adicionar Novo</h2>
+                
+                <div class="type-selector">
+                    <button class="type-btn active" onclick="switchType('link')">🔗 Link</button>
+                    <button class="type-btn" onclick="switchType('note')">📝 Anotação</button>
+                </div>
+
+                <form id="itemForm">
+                    <div class="form-group">
+                        <label for="itemTitle">Título</label>
+                        <input type="text" id="itemTitle" placeholder="Ex: Produto no site" required>
+                    </div>
+                    
+                    <div class="form-group" id="urlGroup">
+                        <label for="itemUrl">URL</label>
+                        <input type="url" id="itemUrl" placeholder="https://exemplo.com">
+                    </div>
+
+                    <div class="form-group" id="noteGroup" style="display: none;">
+                        <label for="itemNote">Anotação</label>
+                        <textarea id="itemNote" placeholder="Digite sua anotação aqui..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemCategory">Categoria</label>
+                        <select id="itemCategory">
+                            <option value="Compras dos Parcinhas">🚬 Compras dos Parcinhas</option>
+                            <option value="Compras">🛒 Compras</option>
+                            <option value="Animes">📺 Animes</option>
+                            <option value="Jogos">🎮 Jogos</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBtn">Adicionar Link</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>🔗 Links</h2>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-number" id="linksCount">0</div>
+                        <div class="stat-label">Links salvos</div>
+                    </div>
+                </div>
+                
+                <div class="items-grid" id="linksList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔗</div>
+                        <p style="font-size: 18px; font-weight: 600; color: #666;">Nenhum link ainda</p>
+                        <p style="font-size: 14px; margin-top: 8px;">Adicione seus primeiros links!</p>
+                    </div>
+                </div>
+
+                <button class="clear-all-btn" id="clearLinksBtn" style="display: none;">🗑️ Limpar Todos os Links</button>
+            </div>
+
+            <div class="card">
+                <h2>📝 Anotações</h2>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-number" id="notesCount">0</div>
+                        <div class="stat-label">Anotações salvas</div>
+                    </div>
+                </div>
+                
+                <div class="items-grid" id="notesList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p style="font-size: 18px; font-weight: 600; color: #666;">Nenhuma anotação ainda</p>
+                        <p style="font-size: 14px; margin-top: 8px;">Adicione suas primeiras anotações!</p>
+                    </div>
+                </div>
+
+                <button class="clear-all-btn" id="clearNotesBtn" style="display: none;">🗑️ Limpar Todas as Anotações</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="organizador.js"></script>
+</body>
+</html>
